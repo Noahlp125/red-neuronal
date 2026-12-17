@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Red neuronal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Luces de fondo del "escritorio" -->
+  <div class="aurora"></div>
+
+  <div class="ventana">
+
+    <!-- ========== Barra lateral ========== -->
+    <aside class="lateral">
+      <div class="semaforo">
+        <span class="rojo"></span><span class="amarillo"></span><span class="verde"></span>
+      </div>
+
+      <p class="seccion">Tarea</p>
+      <select id="tarea" class="selector">
+        <option value="circulo">Círculo</option>
+        <option value="grupos">Dos grupos</option>
+        <option value="xor">XOR (cuadrantes)</option>
+        <option value="espiral">Espiral</option>
+      </select>
+
+      <p class="seccion">Modelo</p>
+      <div class="grupo">
+        <div class="fila"><span>Arquitectura</span><b id="txtArquitectura">–</b></div>
+        <div class="fila"><span>Conexiones</span><b id="txtConexiones">–</b></div>
+        <div class="fila"><span>Parámetros</span><b id="txtParametros">–</b></div>
+      </div>
+
+      <p class="seccion">Entrenamiento</p>
+      <button id="entrenar" class="boton principal-btn">
+        <svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>
+        Entrenar
+      </button>
+      <button id="pensar" class="boton">
+        <svg viewBox="0 0 16 16"><path d="M2 8h9M8 4.5 11.5 8 8 11.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13.5" cy="8" r="1.5"/></svg>
+        Pensar una vez
+      </button>
+
+      <p class="seccion">Estado</p>
+      <div class="grupo">
+        <div class="fila"><span>Época</span><b id="txtEpoca">0</b></div>
+        <div class="fila"><span>Pérdida</span><b id="txtPerdida">–</b></div>
+        <div class="fila"><span>Acierto</span><b id="txtAcierto">–</b></div>
+      </div>
+
+      <div class="pie">
+        <span class="punto"></span> <span id="txtEstado">Lista para entrenar</span>
+      </div>
+    </aside>
+
+    <!-- ========== Zona principal ========== -->
+    <main class="principal">
+      <header class="herramientas">
+        <div>
+          <h1>Red neuronal</h1>
+          <p id="subtitulo">Perceptrón multicapa</p>
+        </div>
+        <div class="segmentos">
+          <button id="vistaRed" class="activo">Red</button>
+          <button id="vistaDatos">Datos</button>
+        </div>
+      </header>
+
+      <div class="escenario">
+        <canvas id="lienzo"></canvas>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
